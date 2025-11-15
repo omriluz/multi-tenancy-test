@@ -46,6 +46,13 @@ function TenantGrid({
   action: (formData: FormData) => void;
   isPending: boolean;
 }) {
+  const createdAtFormatter = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'UTC'
+  });
+
   if (tenants.length === 0) {
     return (
       <Card>
@@ -89,7 +96,9 @@ function TenantGrid({
             <div className="flex items-center justify-between">
               <div className="text-4xl">{tenant.emoji}</div>
               <div className="text-sm text-gray-500">
-                Created: {new Date(tenant.createdAt).toLocaleDateString()}
+                Created: {createdAtFormatter.format(
+                  new Date(tenant.createdAt)
+                )}
               </div>
             </div>
             <div className="mt-4">
